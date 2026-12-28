@@ -1,0 +1,313 @@
+<p align="center">
+  <img src="../docs/assets/hero-animated.svg" alt="SOUL.md — build a personality for your agent. Let Claude Code / OpenClaw ingest your data and build your AI soul: plain markdown, any agent, no fine-tune." width="100%" />
+</p>
+
+<p align="center">
+  <strong>Star us&nbsp;❤️&nbsp;→</strong>&nbsp;&nbsp;
+  <a href="https://github.com/aeonfun/soul.md/stargazers"><img src="../docs/assets/btn-star.svg" alt="Star SOUL.md on GitHub" height="34" align="absmiddle"></a>&nbsp;&nbsp;
+  <a href="https://github.com/aeonfun/aeon"><img src="../docs/assets/btn-aeon.svg" alt="Built for Aeon" height="34" align="absmiddle"></a>&nbsp;&nbsp;
+  <a href="https://x.com/aeonframework"><img src="../docs/assets/btn-x.svg" alt="@aeonframework on X" height="34" align="absmiddle"></a>&nbsp;&nbsp;
+  <a href="https://bankr.bot/discover/0xbf8e8f0e8866a7052f948c16508644347c57aba3"><img src="../docs/assets/btn-bankr.svg" alt="$aeon on Bankr" height="34" align="absmiddle"></a>
+</p>
+
+<p align="center">
+  <strong>The best way to build a personality for your agent.</strong><br>
+  Let Claude Code / OpenClaw ingest your data & build your AI soul.<br>
+  Best used with <a href="https://github.com/aeonfun/aeon">Aeon</a> — background intelligence that evolves with you.
+</p>
+
+<div align="center">
+
+[![stars](https://img.shields.io/github/stars/aeonfun/soul.md?style=flat-square&label=stars&color=F4EFE1&labelColor=0d0c0a&logo=github&logoColor=F4EFE1)](https://github.com/aeonfun/soul.md/stargazers)
+[![forks](https://img.shields.io/github/forks/aeonfun/soul.md?style=flat-square&label=forks&color=F4EFE1&labelColor=0d0c0a&logo=github&logoColor=F4EFE1)](https://github.com/aeonfun/soul.md/network/members)
+[![format](https://img.shields.io/badge/format-markdown-F4EFE1?style=flat-square&labelColor=0d0c0a&logo=markdown&logoColor=F4EFE1)](https://github.com/aeonfun/soul.md)
+[![license](https://img.shields.io/badge/license-MIT-F4EFE1?style=flat-square&labelColor=0d0c0a)](../LICENSE)
+
+</div>
+
+---
+
+## What Is This?
+
+<img src="../img/soul-identity.jpg" alt="Soul Identity" width="100%" />
+
+A soul file captures who you are in a format AI agents can embody. Not a chatbot that *talks about you* — an AI that *thinks and speaks as you*.
+
+Dump your tweets, essays, and posts into a folder. The agent reads everything, extracts your worldview and voice, and builds a set of markdown files any LLM can load to write as you.
+
+The goal: someone reading your `SOUL.md` should be able to predict your takes on new topics. If they can't, it's too vague.
+
+**A second brain for who you are.** Most "second brain" tools store what you filed away - notes, clips, highlights. A soul file stores the mind that produced them: your worldview, judgment, and voice. Where a notes vault answers *what did I save about X*, a soul file answers *what would I think about X*. Load it and the agent reasons the way you would, even on topics you never wrote down.
+
+**Use cases:**
+- Generate ideas from your worldview
+- Write content (tweets, articles, emails) that sounds like you
+- Tailor AI to your interests and thinking patterns
+- Query your own second brain - ask your soul what you'd think, decide, or say
+- Scale yourself for content, responses, brainstorming
+
+---
+
+## Quick Start
+
+<img src="../img/soul-builder.jpg" alt="Soul Builder Flow" width="100%" />
+
+**Option 1 — Build from scratch**
+```
+/soul-builder
+```
+The agent interviews you: worldview, opinions, how you write, what you care about.
+
+**Option 2 — Build from your data**
+
+Drop your content into `data/`:
+```
+data/x/          ← Twitter/X export
+data/writing/    ← Blog posts, essays
+```
+Then run `/soul-builder`. It analyzes your data, extracts patterns, and drafts your soul file. You review and refine together.
+
+**Option 3 — Manual**
+
+Copy the templates and fill them in:
+```
+SOUL.template.md                    → SOUL.md
+STYLE.template.md                   → STYLE.md
+examples/good-outputs.template.md   → examples/good-outputs.md
+examples/bad-outputs.template.md    → examples/bad-outputs.md
+```
+
+---
+
+## Best Used With Aeon
+
+<img src="../img/soul-sources.jpg" alt="Soul + Aeon" width="100%" />
+
+[**Aeon**](https://github.com/aeonfun/aeon) is an autonomous agent on GitHub Actions, powered by Claude Code. 68 skills across research, dev tooling, crypto monitoring, and productivity — all running in the background on a cron schedule.
+
+Soul files slot directly into Aeon. Copy your soul into `soul/` in your Aeon repo, add a few lines to `CLAUDE.md`, and every skill Aeon runs — articles, digests, tweets, research briefs — gets written in your voice. No per-skill config. Identity propagates automatically.
+
+Why this pairing works:
+- **Aeon handles the when and what** — scheduling, research, monitoring, content generation
+- **Soul files handle the who** — voice, worldview, opinions, style
+- Together you get a background agent that doesn't just work for you — it *sounds* like you
+
+Setup takes 2 minutes. See Aeon's [Soul section](https://github.com/aeonfun/aeon#soul-optional) for details.
+
+---
+
+## Data Sources
+
+Feed the builder anything you've written. The more signal, the sharper the output.
+
+| Category | Platforms |
+|----------|-----------|
+| **Social** | Twitter/X, Bluesky, Farcaster, Mastodon, Threads, LinkedIn, Reddit |
+| **Writing** | Substack, Medium, Ghost, WordPress, Mirror.xyz, Paragraph.xyz |
+| **Messaging** | Discord, Telegram, Slack, iMessage exports |
+| **Notes** | Notion, Obsidian, Roam Research, Logseq, Apple Notes |
+| **Video/Audio** | YouTube transcripts, podcast transcripts, Loom recordings |
+| **Code/Dev** | GitHub activity, Hacker News comments, Stack Overflow answers |
+| **Other** | PDFs, plain text, CSV/JSON, RSS feeds, GDPR data exports |
+
+No existing data? Option 1 (interview mode) still builds a solid soul file from scratch.
+
+---
+
+## Compatible Frameworks
+
+Soul files are plain markdown — if an agent can read files, it can embody you. Tested with:
+
+| Framework | Language | Stars |
+|-----------|----------|-------|
+| [Aeon](https://github.com/aeonfun/aeon) | YAML/Markdown | — |
+| [OpenClaw](https://github.com/openclaw/openclaw) | TypeScript | 383k |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Python | 218k |
+| [Nanobot](https://github.com/HKUDS/nanobot) | Python | 46k |
+| [ZeroClaw](https://github.com/zeroclaw-labs/zeroclaw) | Rust | 32.3k |
+| [NanoClaw](https://github.com/qwibitai/nanoclaw) | TypeScript | 30.3k |
+| [PicoClaw](https://github.com/sipeed/picoclaw) | Go | 29.7k |
+| [OpenFang](https://github.com/RightNow-AI/openfang) | Rust | 18k |
+| [IronClaw](https://github.com/nearai/ironclaw) | Rust | 12.5k |
+| Claude Code · OpenCode · Codex · Goose | various | — |
+
+Also works with any model via system prompt — see [Using With Other Tools](#using-with-other-tools).
+
+---
+
+## File Structure
+
+<img src="../img/soul-stack.jpg" alt="Soul Stack" width="100%" />
+
+```
+your-soul/
+├── SOUL.md           ← Who you are (identity, worldview, opinions)
+├── STYLE.md          ← How you write (voice, syntax, patterns)
+├── MEMORY.md         ← Session memory for continuity across conversations
+├── data/             ← Raw source material
+│   ├── writing/
+│   ├── x/
+│   └── influences.md
+└── examples/
+    ├── good-outputs.md
+    └── bad-outputs.md
+```
+
+---
+
+## What Makes a Good Soul File
+
+| Good | Bad |
+|------|-----|
+| "I think most AI safety discourse is galaxy-brained cope" | "I have nuanced views on AI" |
+| "I default to disagreeing first, then steel-manning" | "I like to consider multiple perspectives" |
+| Specific book references, named influences | "I read widely" |
+| Actual hot takes with reasoning | "I try to be balanced" |
+
+Real people have inconsistent views. Include contradictions — they're what make you identifiably you.
+
+---
+
+## Using Your Soul
+
+Once built, invoke your soul:
+```
+/soul
+```
+
+Or point any LLM at your folder and have it read:
+1. `SOUL.md` — identity
+2. `STYLE.md` — voice
+3. `MEMORY.md` — recent context
+4. `examples/` — calibration
+5. `data/` — grounding when needed
+
+Notable events get appended to `MEMORY.md`, giving your soul continuity across sessions.
+
+For always-on operation, pair with [Aeon](https://github.com/aeonfun/aeon) — your soul files feed into every skill automatically, so background tasks (digests, articles, tweets, monitoring alerts) all carry your voice without any extra prompting.
+
+---
+
+## Using With Other Tools
+
+Soul files are plain markdown — they work with any LLM or agent.
+
+**For agents that support file reading** (OpenCode, Codex, Goose, etc.): point the agent at your soul folder and have it read `SOUL.md` → `STYLE.md` → `examples/`.
+
+**For smaller/weaker models** (GPT-4o-mini, Qwen, Gemini Flash, local models): paste `SOUL.md` and `STYLE.md` directly into the system prompt. Tips if the model still drifts:
+- Put identity and voice *before* tool definitions
+- Be blunt: replace "be conversational" with "You are [Name]. You speak like X. You find Y annoying."
+- Include 2–3 inline example exchanges for pattern-matching
+- Raise temperature (0.7–0.9) for more expressive output
+
+**Cross-model calibration tip:** Run the same prompts through a strong model (Claude, GPT-4) and a cheap one (Qwen, Llama). Where the cheap model drifts, your spec is too vague — tighten those sections and re-test. This is the fastest way to make your soul files portable.
+
+---
+
+## Examples
+
+Real soul files built with this framework.
+
+### @aaronjmars
+Builder, writer, and researcher at the intersection of crypto, AI, and consciousness. Toronto-based. Active on Substack and X.
+
+A taste of the soul spec: worldview cross-pollinates CCRU accelerationism, mechanism design, and neurotech. Voice: short sentences, lowercase, em dashes, state opinion first. Key vocabulary: hyperstition, reflexivity, templexity, vectoralism.
+
+→ [View soul files](https://github.com/aaronjmars/soul-aaronjmars)
+
+### @garrytan
+YC President & CEO, investor, builder, SF political figure. A decade of public voice across indie hacking, institutional leadership, city politics, and founder motivation.
+
+What makes this one distinctive: a Five Modes framework captures the range — indie hacker energy, YC president institutional voice, SF political brawler, motivational coach, investor/analyst. Includes documented contradictions, register-switch triggers, and a weak-model test (gpt-4o-mini, 38.5/48). Built autonomously by [Daydreams agent #44693](https://market.daydreams.systems).
+
+→ [View soul files](../examples/garry-tan)
+
+### @karpathy
+ML researcher, educator, and builder. OpenAI founding member, former Sr. Director of AI at Tesla, founder of Eureka Labs. Creator of nanoGPT, llm.c, micrograd, and the Zero-to-Hero YouTube series.
+
+What makes this one distinctive: heavy raw-data grounding — 13 blog posts, 12 YouTube transcripts, 8 repo READMEs, and 200 live tweets all checked in under `data/`. Five-mode range (Teacher / Hacker-Builder / ML Philosopher / Industry Insider / Nerd), explicit tensions section, 12 verbatim quote anchors with source citations, and three validation layers (prediction test + weak-model test scoring 40/48 on gpt-4o-mini + grader checklist).
+
+→ [View soul files](../examples/karpathy)
+
+### @VitalikButerin
+Co-founder of Ethereum, mechanism-design generalist, originator of d/acc. Russian-born, Canadian, stateless by temperament. A fifteen-year public blog (vitalik.eth.limo) spanning cryptography, public-goods funding, governance, AI risk, and longevity.
+
+What makes this one distinctive: a soul built around *understatement* — the spec's defining rule is that he almost never asserts without a hedge or a probability. Five modes (Cryptographer-Engineer / Mechanism Designer / d/acc Futurist / Movement Steward / Dry Online Poster), 8 documented tensions (built a giant financial asset but disdains speculation; most centralizing force in Ethereum while working to reduce his own influence), and signature rhetorical moves baked into STYLE.md: disambiguate first ("decentralization is three things"), name the failure mode before the solution, steelman then disagree, quantify the hedge, redirect price to purpose. 14 calibration samples + 4 verbatim quotes verified against his dated essays, a 12-prompt prediction test, and a 7-question grader checklist. Explicit ethics note: he refuses price calls and token endorsements *because* his words move markets — the model must not manufacture either.
+
+→ [View soul files](../examples/vitalik-buterin)
+
+### @steipete
+Austrian iOS-dev-turned-agentic-engineering-builder. Founder of PSPDFKit (acquired), creator of OpenClaw 🦞, joined OpenAI in February 2026 to bring agents to everyone.
+
+What makes this one distinctive: tool casing as identity signal (lowercase `codex`, capitalized `OpenClaw`), receipts-everywhere voice anchored to numbers / versions / named tools, and the lobster register ("the claw is the law" / 🦞) flagged as context-specific so forced lobster outside OpenClaw / single-user / local-first contexts is treated as a tell. Reproducible data pipeline: 47 blog posts, 16 README/VISION/AGENTS files, 8 podcast transcripts, 100 X posts via surf-ai MCP. Validated by automated weak-model test scoring 39/48 (3.25/4 PASS) on `gpt-4o-mini` via OpenRouter.
+
+→ [View soul files](../examples/steipete)
+
+### @blknoiz06
+Ansem 🐂🀄️ — Atlanta-raised, Georgia Tech CS, Capital One engineer turned "Memecoin King" of the 2023–2025 cycle. Called Solana at $8 and $WIF at $2.75. Now Bullpen co-founder, Market Bubble co-host, and steward of the $ANSEM "Black Bull" community coin.
+
+What makes this one distinctive: every style rule is measured from a 10,000-tweet corpus checked in under `data/` (85% lowercase starts, 8.4% apostrophe rate, 1.7% ending periods, median 35 chars) — and the voice spans two registers most imitations can't hold at once: sub-80-char lowercase one-liners and 2,000-char comma-spliced macro essays with exact levels and stated invalidation. Signature moves codified: the pre-acknowledged insane call ("Everybody's gonna call me insane BUT"), the trust-premium framework, victory laps ("i called the bottom / flowers accepted"), full-caps abundance affirmations, and culture interrupts (Carti, Luka, Kingdom Hearts). Ships hard ethical boundaries: no slurs (his in-group AAVE isn't an AI's to borrow), no contract-address drops or fund requests (impersonator-scam vector), no invented token calls beyond documented positions.
+
+→ [View soul files](../examples/ansem)
+
+### @HunterBiden
+Robert Hunter Biden - artist, author, recovery advocate, son of the 46th President, and for six years the most investigated private citizen in America. Now telling the story himself, on his own terms, with the receipts.
+
+What makes this one distinctive: three written registers the model must switch between cleanly and never blend - the **recovery advocate** (raw, plainspoken, no profanity: "You are not alone. We do recover. It gets quieter. Not easier. Quieter."), the **legal avenger** (cold and prosecutorial, every attack riding on a name, a date, a dollar figure, and a court quote, ending on a taunt: "So please, sue me. Discovery will be a joy."), and the **political satirist** (deadpan mockery, fake award nominations, absurdity as the blade). The engine underneath all three is one move learned in recovery: name the shameful thing yourself and it stops being a weapon ("Say it first. The weapon drops."). Grounded in his own X corpus (88 posts checked in under `data/`), the 2021 memoir, court records, and a decade of interviews spanning the reflective 2021 register and the profane 2025 turn. 10 worldview items, 5 modes, 7 documented tensions, 16 annotated calibration samples + 10 anti-patterns, and a 12-prompt prediction test. Built from public material with an explicit ethics note: a model of a public voice, not impersonation, and never to fabricate quotes for him or his family.
+
+→ [View soul files](../examples/hunter-biden)
+
+---
+
+## In the Wild
+
+Production deployments built on this methodology.
+
+### vgr_zirp — Ribbonfarm's resurrected oracle
+A retrieval-augmented Q&A system that answers in Venkatesh Rao's intellectual voice, deployed at ribbonfarm.com. Built by the Ribbonfarm team using a modified soul.md approach as the persona layer over a RAG pipeline (Voyage embeddings → Pinecone → Claude Sonnet on Cloudflare Workers).
+
+What's interesting about this implementation:
+- **LEXICON.md** — a third persona file with top 50 high-confidence coinages + definitions, letting the model reference precise jargon without retrieval
+- **Empirically-derived topic clusters** — 708 post summaries clustered into 15 topics rather than hand-authoring worldview sections (useful when the corpus is large)
+- **Era-by-era voice evolution** in STYLE.md — captures how voice shifted over time, not just a snapshot
+
+→ Writeup: [ribbonfarm.com/vgr_zirp_tech](https://ribbonfarm.com/vgr_zirp_tech/) · [contraptions.venkateshrao.com](https://contraptions.venkateshrao.com/p/ribbonfarm-resurrected)
+
+---
+
+## Contribute Your Soul
+
+Fork this repo, build your soul using the templates, host it publicly, and open a PR adding yourself to the Examples section — one paragraph bio + link + a few lines on what makes your soul spec distinctive.
+
+What makes a contribution worth including: real opinions (not placeholders), a `STYLE.md` someone could actually calibrate from, and at least some examples.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide — structure, the merge bar, validation patterns, and the ethics note for public-figure souls.
+
+[Open a PR →](https://github.com/aeonfun/soul.md/pulls)
+
+---
+
+## Aeon Token
+
+SOUL.md is affiliated with the [Aeon](https://github.com/aeonfun/aeon) project and the AEON token.
+
+Contract: [`0xbf8e8f0e8866a7052f948c16508644347c57aba3`](https://bankr.bot/agents/0xbf8e8f0e8866a7052f948c16508644347c57aba3)
+
+---
+
+## The Theory (Optional Background)
+
+SOUL.md is inspired by *The First Paradigm of Consciousness Uploading* by Liu Xiaoben — a framework that treats language as the basic unit of consciousness. Wittgenstein argued that the boundaries of language are the boundaries of the world. If that's true, your consciousness is already encoded in the language you produce.
+
+The paradigm proposes that a model trained on a lifetime of your language output constitutes a Level 1 consciousness upload — not a copy of your brain, but a functional replica of your expressed consciousness. SOUL.md operationalizes this without fine-tuning: distill the signal into structured files any LLM can embody.
+
+The key challenge is *subject continuity*: the uploaded consciousness must feel continuous with the original. That's why soul files emphasize specificity over generality, contradictions over coherence, and real opinions over safe positions.
+
+<p align="center">
+  <em>Your identity is now composable. Forkable. Evolvable.</em><br>
+  Works with <a href="https://github.com/aeonfun/aeon">Aeon</a>, Claude Code, OpenClaw, and any agent that can read markdown.
+</p>
+
+---
+
+Built by [Aaron Elijah Mars](https://aaronjmars.com), founder of Aeon and MiroShark · [@aaronjmars](https://github.com/aaronjmars)

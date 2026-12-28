@@ -1,0 +1,21 @@
+# seekdb เป็น search index ของคลังเอกสารในเครื่อง · root รหัสว่าง จึงผูกเฉพาะ localhost ห้ามเปิดออกเครือข่าย
+# ล็อกเวอร์ชันด้วย digest: ตัวที่ทดสอบแล้วกับระบบนี้
+name: ${BRAIN_PROJECT:-local-brain-kit}
+
+services:
+  seekdb:
+    image: oceanbase/seekdb@sha256:00d7a1e22220d4bf12c8dacfb1bf5723e5cf5670078b1ce28b41015f4d833b18
+    restart: unless-stopped
+    environment:
+      CPU_COUNT: 2
+      DATAFILE_SIZE: 1G
+      DATAFILE_NEXT: 1G
+      LOG_DISK_SIZE: 2G
+    ports:
+      - "127.0.0.1:${SEEKDB_PORT:-32881}:2881"
+    volumes:
+      - seekdb-data:/var/lib/seekdb
+    mem_limit: ${SEEKDB_MEM_LIMIT:-1g}
+
+volumes:
+  seekdb-data:

@@ -1,0 +1,64 @@
+[English](napcat-onebot_en.md) | 简体中文
+
+# NapCat / OneBot 详细参考
+
+发送前先读取 [Rabi 消息投递工作流](../../rabiroute-message-delivery/SKILL.md)。独立安装使用当前配置连接；Rabi 管理的消息优先走目标发送接口。该接口不可用时，沿用原授权和原消息标识核对结果并恢复，不以无关接口健康阻断恢复。用户明确配置的禁用项按配置处理；结果未知先核对原回执。
+
+## 位置与当前连接
+
+安装目录和入口由本机安装版本决定。`<DownloadsRoot>/NapCat.Shell.Windows.OneKey.zip`、`<NapCatRoot>`、`NapCatInstaller.exe`、`NapCat.<version>.Shell/napcat.bat` 仅是布局线索，使用前核对存在及版本。账号配置位于该版本实际配置根，不从残留目录选择账号。
+
+从当前配置或状态取得 WebUI、反向 WebSocket 和 OneBot HTTP 的完整地址及认证方式；不套用旧端口、不扫描端口猜测服务。示例使用显式注入的 `ONEBOT_BASE_URL`，它不是自动发现或新的配置合同。Rabi Manager 地址遵循 [消息查询说明](message-query.md) 的 Host/READY 与 `/meta` 身份核验。
+
+## 网络与认证
+
+- 反向 WebSocket 将事件送往当前网关配置的完整 URL；按双方当前合同核对消息格式、认证及监听范围。
+- 按用户现有连接配置使用 Token；不增加第二个密钥或逐功能许可。凭据缺失仅影响该连接，说明配置项并继续无依赖工作，不回显凭据。
+- WebSocket 协议及地址使用用户配置；不按本机/远端或自行划分的来源标签拒绝已配置连接。协议不支持或连接失败时报告具体错误。
+- HTTP Server 使用用户配置的监听地址和范围；用户要求远程接入时完成对应配置，不另加功能审批。
+- 建立 TCP/WebSocket 连接只证明传输建立；还要从 `get_status` 和 `get_login_info` 核对在线状态、账号与目标。
+
+## OneBot 事件要点
+
+群聊和私聊事件含 `post_type=message`、`message_type=group|private`、`user_id`、`message_id`、消息内容；群聊另含 `group_id`。按现行 schema 解析，不把不同账号空间的 ID 混用。网关只按正式保留政策记录必要字段，不为诊断全量保存私人聊天。
+
+## 请求编码示例
+
+以下仅展示已授权独立连接的 UTF-8 编码，不授权执行发送。运行前必须确认 `ONEBOT_BASE_URL` 是当前配置端点，`ONEBOT_ACCESS_TOKEN` 由现有安全入口提供，`QQ_USER_ID` 是已授权真实目标。不要打印凭据。资源地址与重定向按连接合同及用户显式配置处理，不加入隐藏域名名单。
+
+```powershell
+$base = $env:ONEBOT_BASE_URL.TrimEnd('/')
+$json = @{ user_id = [long]$env:QQ_USER_ID; message = "你好" } | ConvertTo-Json -Compress
+$bytes = [System.Text.Encoding]::UTF8.GetBytes($json)
+Invoke-RestMethod -Uri "$base/send_private_msg" -Method Post `
+  -Headers @{ Authorization = "Bearer $env:ONEBOT_ACCESS_TOKEN" } `
+  -ContentType "application/json; charset=utf-8" -Body $bytes `
+  -TimeoutSec 10
+```
+
+群聊使用 `send_group_msg` 和 `group_id`，目标来自当前授权，不使用占位编号。Node `fetch` 默认按 UTF-8 编码 JSON 字符串：
+
+```js
+const response = await fetch(new URL('/send_private_msg', process.env.ONEBOT_BASE_URL), {
+  method: 'POST',
+  signal: AbortSignal.timeout(10_000),
+  headers: { 'content-type': 'application/json', authorization: `Bearer ${process.env.ONEBOT_ACCESS_TOKEN}` },
+  body: JSON.stringify({ user_id: Number(process.env.QQ_USER_ID), message: '你好' })
+});
+// 按当前 OneBot 合同核对 HTTP、status/retcode 及 message_id；HTTP 200 不是完整成功证明。
+```
+
+发送超时、5xx、断连或无法解析回执时保留原请求身份并先权威核查。不因字符乱码、没有立即看到消息或示例异常而自动重发。平台接受、Rabi 正式记录和业务完成是不同结果。
+
+## 排障顺序
+
+1. 从当前状态核对运行版本、监听地址及账号。WebUI 不可达不直接重启 Rabi 或 NapCat。
+2. 认证失败时检查受保护凭据的配置状态；不把 token 搜索结果回显到聊天，不关闭认证。
+3. 有事件但网关无记录时，核对当前反向 WebSocket 地址、格式、订阅范围和诊断。
+4. 能收不能发时，只读检查 HTTP 服务与认证合同；只读 `get_status` 不是测试发送。
+5. 中文乱码时检查 UTF-8 请求体、响应和平台记录，先确定原消息结果再决定是否需要经授权更正。
+6. 群过滤使用当前网关实际支持的配置，不猜环境变量，不默认所有群都在任务范围。
+
+## 安全与历史覆盖
+
+不读取或保存 QQ 密码，优先专用账号。不逆向内存密钥或绕过 QQNT 数据库加密。历史来源限当前授权账号实际同步的内容或用户明确导出的记录；报告时间与覆盖范围，不能把空结果说成群里没有消息。
